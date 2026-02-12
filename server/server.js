@@ -48,7 +48,7 @@ app.post('/api/upload', upload.single('audio'), async (req, res) => {
 
     const newLecture = new Lecture({
       title: req.body.title || "Untitled Lecture",
-      audioUrl: `http://localhost:5000/uploads/${req.file.filename}`,
+      audioUrl: `${process.env.BACKEND_URL}/uploads/${req.file.filename}`,
       events: events,
       duration: meta.duration
     });
